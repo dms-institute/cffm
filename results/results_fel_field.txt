@@ -1,0 +1,21 @@
+DMST World Model: 780 concepts, 56 verbs, 1359 facts
+
+=== Test 1 & 3: Zero-shot FEL Validity & Fixed-Field Capacity Scaling ===
+  grid 12x12 (M=144 units < 780 concepts) | RAM 38.89 MB | FEL AUC 1.0000 | acc 1.0000 | energy legal=0.950 vs illegal=0.000
+  grid 16x16 (M=256 units < 780 concepts) | RAM 118.14 MB | FEL AUC 1.0000 | acc 1.0000 | energy legal=0.950 vs illegal=0.000
+  grid 24x24 (M=576 units < 780 concepts) | RAM 580.83 MB | FEL AUC 1.0000 | acc 1.0000 | energy legal=0.950 vs illegal=0.000
+
+=== Test 2: Novel Legal Composition Recall Under Noise (16x16 = 256 units) ===
+   noise |   lookup acc (legal) |   no-FEL acc (legal) |  FEL-field acc (legal)
+     1.0 |   1.000 ( 1.000)     |   1.000 ( 1.000)     |   1.000 ( 1.000)
+     2.0 |   1.000 ( 1.000)     |   1.000 ( 1.000)     |   1.000 ( 1.000)
+     4.0 |   0.938 ( 0.974)     |   0.936 ( 0.974)     |   0.960 ( 1.000)
+     6.0 |   0.508 ( 0.660)     |   0.506 ( 0.664)     |   0.670 ( 0.950)
+     8.0 |   0.264 ( 0.468)     |   0.264 ( 0.466)     |   0.414 ( 0.810)
+    10.0 |   0.152 ( 0.368)     |   0.152 ( 0.366)     |   0.256 ( 0.674)
+
+=== Test 4: 10-Fold Hidden-Fact Propagation in Fixed M x M Field (24x24 = 576 units) ===
+  unconstrained    | MRR 0.0873 | top-10 0.1659 | top-10 FEL-legal 0.9897
+  fel_field        | MRR 0.0908 | top-10 0.1711 | top-10 FEL-legal 0.9941
+
+Done in 65.2s
