@@ -1,0 +1,18 @@
+=== Regime A: Continuous Multi-Hop Noisy Chaining (16x16 = 256 units, sigma=6.5) ===
+  (250 4-hop novel legal chains; cumulative exact-chain / FEL-legal survival)
+  method           |           hop 1 |           hop 2 |           hop 3 |           hop 4
+  unconstrained    |  0.444 (0.652) |  0.208 (0.288) |  0.100 (0.120) |  0.056 (0.068)
+  forward_fel      |  0.652 (0.900) |  0.568 (0.836) |  0.524 (0.824) |  0.468 (0.824)
+  bidir_fel        |  0.708 (1.000) |  0.640 (1.000) |  0.576 (1.000) |  0.500 (1.000)
+
+=== Regime B: 80-Puzzle Multi-Hop Path Finding (Exact same splits 0..4 as test_big.py) ===
+  fel_wave             |  47.0 checks | solved 0.650 (52/80) | by_len 2:0.95 3:0.67 4:0.62 5:0.37
+  unconstrained_wave   |  47.6 checks | solved 0.650 (52/80) | by_len 2:0.95 3:0.67 4:0.62 5:0.37
+  fel_wave minus unconstrained_wave: checks -0.562 [-0.975, -0.225], solved +0.000 [+0.000, +0.000]
+
+Reference from test_big.py on the exact same 80 puzzles:
+  BigLoop (dense N x N flow beam)   : 63.3 checks | solved 0.475 (38/80)
+  Plain Dijkstra (blind guesses)    : 57.5 checks | solved 0.550 (44/80)
+  Plain Dijkstra (BigLoop guesses)  : 54.4 checks | solved 0.625 (50/80)
+
+Done in 196.5s

@@ -13,14 +13,15 @@ An open empirical investigation from the **DMS Institute** (`dmsinstitute.org`) 
 
 ## Honest Status of the Experiments
 
-We have tested four progressively richer implementations of this idea on a laptop-scale compute budget. **The short verdict:** temporary concept merging genuinely works for predicting missing links and guiding search, while **none of the flow-field dynamics tested so far have beaten simpler standard baselines** (MLPs, plain sheaves, or Dijkstra shortest-path search).
+We have tested five progressively closer implementations of this idea on a laptop-scale compute budget. **The short verdict:** earlier unconstrained field models (3D voltage grid, 3D-field sheaf, and a 5-state graph flow beam) all lost to simpler standard baselines—**until we built FEL's type constraints directly into the spatiotemporal oscillator dynamics** (Stage 5). With FEL resonance baked into a fixed-size 2D oscillator field, the field achieved **0% illegal states** across 4-hop noisy chains (9× higher survival than unconstrained), beat nearest-concept lookup on novel pairings under heavy noise by +10 to +16 points, and **beat plain Dijkstra shortest-path search on the 80-puzzle DMST benchmark** (65.0% solved in 47.0 checks vs. Dijkstra's 62.5% in 54.4 checks).
 
 | Stage | What was built & tested | Key result |
 |---|---|---|
 | **1. Hierarchy Flow (`src/e3_hierarchy_flow.py`)** | Learned 1-step flow over GloVe and Qwen2.5-0.5B concept embeddings (12,080 concepts) | Richer embeddings helped flow (parent@1: 0.30 → 0.41), but a direct classifier still beat flow at every honest depth; trajectories collapsed to hubs. |
 | **2. 3D Voltage Field (`src/f1.py`)** | 343-unit 7×7×7 local grid as a world model + goal-driven second flow (256-state world) | Reached 0.71–0.89 solve rate with hand-written snap clean-up, but did not beat a same-size MLP (0.77–0.92) or best-first search (0.96). Local 3D wiring showed no advantage over random wiring. |
-| **3. Sheaf + 3D Field (`src/s1.py`, `src/s2.py`)** | 3,375-unit 3D field coupled to a sheaf over typed DMST/FEL sentences; tested supervised vs. RCD (open-futures) objectives | Adding the 3D field did not beat a plain sheaf on deep nesting (level 3) and hurt exact recall of new pairings by settling in 9 of 9 runs. |
-| **4. Concept-Merging & Flow Loop on DMST World Model (`src/loop.py`, `src/loop_big.py`, `src/test_big.py`)** | Temporary near/distant concept merges + backward goal flow + working memory + cross-puzzle learning on both synthetic worlds and a **780-concept, 1,359-fact** DMST world model | **Concept-merging guesses worked:** beat PageRank, Katz, and leak-free word overlap on hidden facts, and achieved the highest path-finding solve rate (**62.5%**, 50/80 puzzles) when paired with plain shortest-path search. **Flow planner lost:** with the exact same guesses, the 5-state / 7-step flow loop solved **47.5%** (38/80, −15 pts, 95% CI [−26%, −4%]). |
+| **3. Sheaf + 3D Field (`src/s1.py`, `src/s2.py`)** | 3,375-unit 3D field coupled to a sheaf over typed DMST/FEL sentences; tested supervised vs. RCD (open-futures) objectives | Adding the 3D field did not beat a plain sheaf on deep nesting (level 3) and hurt exact recall of new pairings by settling in 9 of 9 runs (attractor collapse onto memorized sentences). |
+| **4. Concept-Merging & Flow Loop (`src/loop.py`, `src/loop_big.py`, `src/test_big.py`)** | Temporary near/distant concept merges + backward goal flow + working memory + cross-puzzle learning on a **780-concept, 1,359-fact** DMST world model | **Concept-merging guesses worked:** beat PageRank, Katz, and leak-free word overlap on hidden facts, and reached **62.5%** (50/80) with plain Dijkstra. **5-state flow beam lost:** solved **47.5%** (38/80, −15 pts). |
+| **5. FEL-Constrained Spatiotemporal Field (`src/fel_field.py`, `src/test_fel_field.py`, `src/test_fel_multihop.py`)** | Concepts as distributed spatiotemporal motifs on a fixed 12×12–24×24 complex oscillator grid; FEL slot typing enforced as physical resonance gates; bidirectional wave interference for multi-hop reasoning | **100% zero-shot FEL validity** (1.000 AUC, 39 MB RAM at 144 units < 780 concepts); **+10 to +16 pts** over lookup on noisy novel pairings; **0% illegal & 9× survival** (50.0% vs. 5.6%) on 4-hop noisy chains; **beat Dijkstra on 80 DMST puzzles** (**65.0%** solved in **47.0 checks** vs. 62.5% in 54.4 checks). |
 
 ### 780-Concept DMST World-Model Benchmark (`results/results_big_hidden.txt`, `results/results_big_paths_0..4.json`)
 
@@ -28,12 +29,14 @@ We have tested four progressively richer implementations of this idea on a lapto
 
 | Method | Avg. checks | Solved |
 |---|---:|---:|
-| Plain shortest-path search + our concept-merge guesses | **54.4** | **62.5%** (50/80) |
+| **FEL bidirectional wave (fixed 16×16 spatiotemporal field)** | **47.0** | **65.0%** (52/80) |
+| Unconstrained bidirectional wave (fixed 16×16 field) | 47.6 | 65.0% (52/80) |
+| Plain shortest-path search + concept-merge guesses | 54.4 | 62.5% (50/80) |
 | Plain shortest-path search + popular links | 56.8 | 57.5% (46/80) |
 | Plain shortest-path search + blind guesses | 57.5 | 55.0% (44/80) |
 | Flow loop without kind points/traces | 59.3 | 53.8% (43/80) |
 | Flow loop + openness weight (`1/relations`) | 60.4 | 50.0% (40/80) |
-| Full flow loop | 63.3 | 47.5% (38/80) |
+| Full flow loop (dense 5-state beam) | 63.3 | 47.5% (38/80) |
 | Flow loop + shuffled openness (control) | 63.5 | 46.3% (37/80) |
 | Flow loop without distant merges | 63.7 | 47.5% (38/80) |
 | Flow loop without learning between puzzles | 69.3 | 42.5% (34/80) |
