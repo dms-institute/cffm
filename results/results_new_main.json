@@ -1,0 +1,60 @@
+{
+ "A": {
+  "all hidden links": {
+   "random": 0.1274431842188131,
+   "popularity (degree)": 0.15424651781994914,
+   "shared neighbours": 0.1566084848842383,
+   "Adamic-Adar": 0.18437204437562443,
+   "shortest path": 0.17080448345840743,
+   "Katz": 0.19465507253642364,
+   "random walk (PageRank)": 0.2280419550281215,
+   "RCD pair": 0.198784936766419,
+   "RCD gain": 0.1457269292783298,
+   "word overlap": 0.311424556669584,
+   "RCD gain, exact": 0.11453643620405272,
+   "RCD settled": 0.08822100757554667,
+   "settled without the gradient": 0.08822100757554667
+  },
+  "both ends still linked to something": {
+   "random": 0.12540165228975325,
+   "popularity (degree)": 0.16148633454388617,
+   "shared neighbours": 0.16786720657768245,
+   "Adamic-Adar": 0.19933832215021635,
+   "shortest path": 0.18452184392851778,
+   "Katz": 0.21155744956043057,
+   "random walk (PageRank)": 0.24940282878238623,
+   "RCD pair": 0.21623800412594496,
+   "RCD gain": 0.15310552133504537,
+   "word overlap": 0.28895317794092495,
+   "RCD gain, exact": 0.11686555125978683,
+   "RCD settled": 0.09019918232258105,
+   "settled without the gradient": 0.09019918232258105
+  }
+ },
+ "B": {
+  "all hidden links": {
+   "random": 0.006881135982142987,
+   "popularity (degree)": 0.04502442552402665,
+   "shared neighbours": 0.04419386993341448,
+   "Adamic-Adar": 0.053799316646379554,
+   "shortest path": 0.06315655778411554,
+   "Katz": 0.08560412800679237,
+   "random walk (PageRank)": 0.13433704540775832,
+   "RCD pair": 0.11371905615998806,
+   "RCD gain": 0.04373751865743023,
+   "word overlap": 0.4311662708412952
+  },
+  "both ends still linked to something": {
+   "random": 0.007273488149153927,
+   "popularity (degree)": 0.06118514446262086,
+   "shared neighbours": 0.06428079348744653,
+   "Adamic-Adar": 0.07843917652653336,
+   "shortest path": 0.0922726502368944,
+   "Katz": 0.12536054219454457,
+   "random walk (PageRank)": 0.197192632249377,
+   "RCD pair": 0.1667953110295254,
+   "RCD gain": 0.05952568177212094,
+   "word overlap": 0.330000971037142
+  }
+ }
+}

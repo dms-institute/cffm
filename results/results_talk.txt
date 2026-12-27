@@ -1,0 +1,16 @@
+first set 48 cases
+full 1.0
+no_flow_lookup 1.0
+no_working_memory 0.917
+no_rcd 1.0
+held out 38 cases
+MISS what is matter made of? 
+      The closest thing in your world model: "Information is matter with a pattern that an agent can interpret. More information means a model of more possible states." [c2a5a1]
+MISS what time is it? 
+      The closest thing in your world model: "The sequence of distinctions is time." [ae3fdf] (a hypothesis)
+MISS what is 2 plus 2? 
+      The closest thing in your world model: "e to the power i pi, plus 1, equals 0, linking the five constants 0, 1, e, i and pi." [6b1f44] (a hypothesis)
+full 0.921
+no_flow_lookup 0.921
+no_working_memory 0.868
+no_rcd 0.921

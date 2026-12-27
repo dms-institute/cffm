@@ -1,0 +1,17 @@
+facts read from the same record that types one of their concepts: 55 of 83
+
+A
+  RCD pair (0.199) minus random walk (PageRank) (0.228): -0.029 [-0.052, -0.008]
+27 hidden facts whose record is not in the word profile
+
+A, no shared record
+  RCD pair (0.174) minus word overlap (0.097): +0.077 [+0.017, +0.143]
+  RCD pair (0.174) minus random walk (PageRank) (0.193): -0.019 [-0.045, +0.001]
+
+B
+  RCD pair (0.114) minus random walk (PageRank) (0.134): -0.021 [-0.027, -0.015]
+  words + RCD pair (0.381) minus word overlap (0.431): -0.050 [-0.063, -0.037]
+  words + random (0.269) minus word overlap (0.431): -0.162 [-0.172, -0.153]
+  words + RCD pair (0.381) minus words + random walk (PageRank) (0.392): -0.010 [-0.016, -0.005]
+  words + RCD pair (0.381) minus words + Katz (0.361): +0.020 [+0.015, +0.025]
+  words + RCD pair (0.381) minus words + popularity (degree) (0.289): +0.092 [+0.077, +0.106]

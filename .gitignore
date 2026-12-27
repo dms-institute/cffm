@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.so
+*.o
+*.pt
+*.npz
+logs/
+src/futures
+.DS_Store

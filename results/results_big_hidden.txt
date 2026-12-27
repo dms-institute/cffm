@@ -1,0 +1,57 @@
+  fold done 64s
+  fold done 126s
+  fold done 190s
+  fold done 250s
+  fold done 314s
+  fold done 376s
+  fold done 440s
+  fold done 505s
+  fold done 562s
+  fold done 625s
+780 concepts, 1359 facts, 1234 hidden once, 398 whose record is not the text of either end
+all
+  word overlap                     MRR 0.262  top 1 0.186  top 10 0.422  median rank 20
+  merges + points + 1/relations    MRR 0.099  top 1 0.067  top 10 0.156  median rank 182
+  merges + points + shuffled       MRR 0.095  top 1 0.061  top 10 0.146  median rank 184
+  merges + points                  MRR 0.093  top 1 0.066  top 10 0.141  median rank 185
+  same verb often (popularity)     MRR 0.091  top 1 0.049  top 10 0.194  median rank 391
+  Katz                             MRR 0.079  top 1 0.041  top 10 0.140  median rank 100
+  random walk (PageRank)           MRR 0.075  top 1 0.026  top 10 0.167  median rank 87
+  near merges only                 MRR 0.069  top 1 0.052  top 10 0.109  median rank 389
+  Adamic-Adar                      MRR 0.066  top 1 0.036  top 10 0.131  median rank 403
+  RCD pair                         MRR 0.065  top 1 0.031  top 10 0.126  median rank 139
+  shared neighbours                MRR 0.056  top 1 0.035  top 10 0.099  median rank 403
+  RCD gain                         MRR 0.045  top 1 0.022  top 10 0.090  median rank 228
+  popularity (degree)              MRR 0.029  top 1 0.006  top 10 0.058  median rank 232
+  shortest path                    MRR 0.021  top 1 0.004  top 10 0.022  median rank 143
+  random                           MRR 0.014  top 1 0.003  top 10 0.019  median rank 390
+  merges + points minus random walk (PageRank): +0.018 [+0.007, +0.030]
+  merges + points minus word overlap: -0.169 [-0.193, -0.146]
+  merges + points minus same verb often (popularity): +0.002 [-0.009, +0.012]
+  merges + points minus near merges only: +0.024 [+0.019, +0.029]
+  merges + points minus random: +0.080 [+0.070, +0.089]
+  merges + points + 1/relations minus merges + points: +0.006 [+0.004, +0.009]
+  merges + points + 1/relations minus merges + points + shuffled: +0.005 [+0.000, +0.009]
+record not in the text
+  same verb often (popularity)     MRR 0.137  top 1 0.084  top 10 0.284  median rank 370
+  merges + points + 1/relations    MRR 0.113  top 1 0.074  top 10 0.183  median rank 167
+  Katz                             MRR 0.108  top 1 0.057  top 10 0.210  median rank 61
+  merges + points                  MRR 0.107  top 1 0.074  top 10 0.166  median rank 185
+  merges + points + shuffled       MRR 0.105  top 1 0.068  top 10 0.167  median rank 182
+  RCD pair                         MRR 0.094  top 1 0.039  top 10 0.210  median rank 62
+  random walk (PageRank)           MRR 0.086  top 1 0.033  top 10 0.188  median rank 55
+  Adamic-Adar                      MRR 0.083  top 1 0.043  top 10 0.161  median rank 394
+  shared neighbours                MRR 0.077  top 1 0.049  top 10 0.152  median rank 394
+  RCD gain                         MRR 0.067  top 1 0.029  top 10 0.148  median rank 79
+  near merges only                 MRR 0.061  top 1 0.044  top 10 0.098  median rank 388
+  word overlap                     MRR 0.047  top 1 0.020  top 10 0.097  median rank 410
+  popularity (degree)              MRR 0.040  top 1 0.003  top 10 0.080  median rank 92
+  shortest path                    MRR 0.017  top 1 0.003  top 10 0.010  median rank 99
+  random                           MRR 0.011  top 1 0.000  top 10 0.020  median rank 392
+  merges + points minus random walk (PageRank): +0.020 [-0.001, +0.041]
+  merges + points minus word overlap: +0.059 [+0.035, +0.083]
+  merges + points minus same verb often (popularity): -0.031 [-0.049, -0.012]
+  merges + points minus near merges only: +0.046 [+0.035, +0.057]
+  merges + points minus random: +0.095 [+0.077, +0.114]
+  merges + points + 1/relations minus merges + points: +0.006 [+0.002, +0.011]
+  merges + points + 1/relations minus merges + points + shuffled: +0.008 [-0.000, +0.016]

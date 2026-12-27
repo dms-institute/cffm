@@ -1,0 +1,42 @@
+
+version: mean checks, share solved, first 4 puzzles -> last 4
+  plain search + shuffled RCD     10.7  0.92  15.8 -> 7.2
+  plain search, same guesses      10.9  0.92  15.8 -> 7.9
+  plain search + open-futures RCD  11.1  0.91  16.4 -> 7.3
+  no distant merges               12.3  0.89  17.3 -> 9.4
+  loop + 1/relations              13.2  0.87  18.5 -> 9.6
+  loop + shuffled RCD             13.6  0.86  18.9 -> 10.1
+  loop + open-futures RCD         14.1  0.85  19.5 -> 11.2
+  loop without RCD                14.1  0.85  19.1 -> 11.3
+  no kind points or traces        14.1  0.86  19.7 -> 10.4
+  plain search, blind guesses     17.7  0.78  24.6 -> 12.9
+  one state in memory             20.9  0.62  25.2 -> 18.2
+  no learning between puzzles     21.5  0.76  22.1 -> 22.5
+
+difference in checks (negative = first is better)
+  loop + open-futures RCD minus loop without RCD: -0.01 [-0.69, +0.68]
+  loop + open-futures RCD minus loop + shuffled RCD: +0.46 [-0.23, +1.15]
+  loop + open-futures RCD minus loop + 1/relations: +0.87 [-0.08, +2.05]
+  loop without RCD minus no distant merges: +1.81 [+1.11, +2.59]
+  loop without RCD minus no kind points or traces: -0.04 [-0.91, +0.80]
+  loop without RCD minus one state in memory: -6.87 [-8.33, -5.45]
+  loop without RCD minus no learning between puzzles: -7.42 [-9.17, -5.83]
+  loop without RCD minus plain search, same guesses: +3.20 [+2.09, +4.46]
+  loop without RCD minus plain search, blind guesses: -3.66 [-4.99, -2.32]
+  loop + open-futures RCD minus plain search, same guesses: +3.19 [+2.13, +4.35]
+  plain search + open-futures RCD minus plain search, same guesses: +0.22 [-0.30, +0.76]
+  plain search + open-futures RCD minus plain search + shuffled RCD: +0.44 [-0.10, +1.05]
+
+share solved by length of the shortest true path
+  loop without RCD               3: 0.93 (n=304) 4: 0.79 (n=122) 5: 0.55 (n=37) 6: 0.38 (n=17)
+  no distant merges              3: 0.94 (n=304) 4: 0.86 (n=122) 5: 0.70 (n=37) 6: 0.53 (n=17)
+  no kind points or traces       3: 0.96 (n=304) 4: 0.79 (n=122) 5: 0.49 (n=37) 6: 0.41 (n=17)
+  one state in memory            3: 0.72 (n=304) 4: 0.55 (n=122) 5: 0.30 (n=37) 6: 0.15 (n=17)
+  no learning between puzzles    3: 0.91 (n=304) 4: 0.63 (n=122) 5: 0.20 (n=37) 6: 0.18 (n=17)
+  plain search, same guesses     3: 0.97 (n=304) 4: 0.88 (n=122) 5: 0.70 (n=37) 6: 0.71 (n=17)
+  plain search, blind guesses    3: 0.86 (n=304) 4: 0.71 (n=122) 5: 0.51 (n=37) 6: 0.41 (n=17)
+  loop + open-futures RCD        3: 0.93 (n=304) 4: 0.78 (n=122) 5: 0.58 (n=37) 6: 0.35 (n=17)
+  loop + shuffled RCD            3: 0.94 (n=304) 4: 0.81 (n=122) 5: 0.53 (n=37) 6: 0.41 (n=17)
+  loop + 1/relations             3: 0.94 (n=304) 4: 0.82 (n=122) 5: 0.59 (n=37) 6: 0.44 (n=17)
+  plain search + open-futures RCD 3: 0.98 (n=304) 4: 0.87 (n=122) 5: 0.74 (n=37) 6: 0.53 (n=17)
+  plain search + shuffled RCD    3: 0.97 (n=304) 4: 0.89 (n=122) 5: 0.76 (n=37) 6: 0.62 (n=17)

@@ -1,0 +1,3 @@
+numpy>=1.26
+# Optional: needed only for the 3D voltage grid (src/f1.py) and sheaf models (src/s1.py, src/s2.py)
+# torch>=2.2

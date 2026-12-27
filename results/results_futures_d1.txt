@@ -1,0 +1,55 @@
+/home/david/.cache/offload/talk-df94d000-997986/test_futures.py:26: RuntimeWarning: divide by zero encountered in log
+  b, d = ask(full, [(i, -1, 0) for i in range(n)]); deg = np.maximum(d, 1); f = b * d; print(f"depth {D}. futures (weighted) per concept: min {f.min():.0f} median {np.median(f):.0f} max {f.max():.0f}; correlation of log RCD with log 1/relations {np.corrcoef(np.log(b), -np.log(deg))[0,1]:.3f}")
+depth 1. futures (weighted) per concept: min 0 median 283 max 291; correlation of log RCD with log 1/relations nan
+highest RCD: [('continuity', 1, np.float64(291.0)), ('identity', 1, np.float64(291.0)), ('flow_field', 1, np.float64(286.0)), ('constraint', 1, np.float64(285.0)), ('least_action', 1, np.float64(285.0)), ('will', 1, np.float64(285.0)), ('good_question', 1, np.float64(285.0)), ('learning_ability', 1, np.float64(284.0))] 
+lowest RCD: [('awareness', 7, np.float64(39.9)), ('relation', 7, np.float64(39.6)), ('distinction', 7, np.float64(39.6)), ('agent', 8, np.float64(35.6)), ('world_model', 9, np.float64(31.4)), ('process', 13, np.float64(21.6)), ('zombie', 0, np.float64(0.0)), ('randomness', 0, np.float64(0.0))]
+/home/david/Projects/Field_Cognition/.venv/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py:2896: RuntimeWarning: invalid value encountered in subtract
+  X -= avg[:, None]
+/home/david/Projects/Field_Cognition/.venv/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py:2901: RuntimeWarning: invalid value encountered in dot
+  c = dot(X, X_T.conj())
+
+A. FEL facts: all hidden links, 73 different links, 730 questions
+  word overlap                       MRR 0.311  top 10 0.575  top 1 0.192
+  random walk (PageRank)             MRR 0.228  top 10 0.401  top 1 0.141
+  RCD pair                           MRR 0.199  top 10 0.378  top 1 0.114
+  Katz                               MRR 0.195  top 10 0.395  top 1 0.108
+  Adamic-Adar                        MRR 0.184  top 10 0.363  top 1 0.105
+  shortest path                      MRR 0.171  top 10 0.397  top 1 0.092
+  RCD futures, both                  MRR 0.163  top 10 0.286  top 1 0.081
+  RCD futures, both, relative        MRR 0.163  top 10 0.286  top 1 0.078
+  1/relations of both                MRR 0.158  top 10 0.312  top 1 0.075
+  shared neighbours                  MRR 0.157  top 10 0.359  top 1 0.081
+  popularity (degree)                MRR 0.154  top 10 0.305  top 1 0.079
+  RCD gain                           MRR 0.146  top 10 0.270  top 1 0.082
+  random                             MRR 0.127  top 10 0.225  top 1 0.062
+  RCD futures, own                   MRR 0.123  top 10 0.252  top 1 0.059
+  futures without dividing           MRR 0.109  top 10 0.226  top 1 0.051
+  RCD pair minus word overlap: -0.113 [-0.195, -0.037]
+  RCD pair minus Katz: +0.004 [-0.004, +0.013]
+  RCD gain minus word overlap: -0.166 [-0.245, -0.094]
+  RCD futures, own minus word overlap: -0.189 [-0.266, -0.118]
+  RCD futures, both minus word overlap: -0.148 [-0.222, -0.081]
+  RCD futures, both, relative minus word overlap: -0.149 [-0.223, -0.081]
+
+A. FEL facts: both ends still linked to something, 66 different links, 644 questions
+  word overlap                       MRR 0.289  top 10 0.550  top 1 0.168
+  random walk (PageRank)             MRR 0.249  top 10 0.439  top 1 0.152
+  RCD pair                           MRR 0.216  top 10 0.413  top 1 0.121
+  Katz                               MRR 0.212  top 10 0.432  top 1 0.115
+  Adamic-Adar                        MRR 0.199  top 10 0.396  top 1 0.112
+  shortest path                      MRR 0.185  top 10 0.435  top 1 0.096
+  shared neighbours                  MRR 0.168  top 10 0.391  top 1 0.084
+  popularity (degree)                MRR 0.161  top 10 0.318  top 1 0.082
+  RCD gain                           MRR 0.153  top 10 0.286  top 1 0.085
+  RCD futures, both                  MRR 0.141  top 10 0.231  top 1 0.084
+  1/relations of both                MRR 0.141  top 10 0.247  top 1 0.078
+  RCD futures, both, relative        MRR 0.140  top 10 0.231  top 1 0.081
+  random                             MRR 0.125  top 10 0.222  top 1 0.059
+  RCD futures, own                   MRR 0.115  top 10 0.203  top 1 0.065
+  futures without dividing           MRR 0.105  top 10 0.197  top 1 0.056
+  RCD pair minus word overlap: -0.075 [-0.151, -0.006]
+  RCD pair minus Katz: +0.005 [-0.004, +0.014]
+  RCD gain minus word overlap: -0.137 [-0.206, -0.070]
+  RCD futures, own minus word overlap: -0.173 [-0.248, -0.102]
+  RCD futures, both minus word overlap: -0.148 [-0.223, -0.078]
+  RCD futures, both, relative minus word overlap: -0.149 [-0.224, -0.084]

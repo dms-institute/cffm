@@ -1,0 +1,24 @@
+73 hidden facts
+  word overlap                 MRR 0.311  top 1 0.192  top 10 0.575
+  merges + points + 1/relations MRR 0.270  top 1 0.188  top 10 0.421
+  merges + points + futures    MRR 0.269  top 1 0.188  top 10 0.416
+  merges + points + shuffled   MRR 0.253  top 1 0.171  top 10 0.371
+  merges + points              MRR 0.253  top 1 0.188  top 10 0.366
+  random walk (PageRank)       MRR 0.228  top 1 0.141  top 10 0.401
+  RCD pair                     MRR 0.199  top 1 0.114  top 10 0.378
+  Katz                         MRR 0.195  top 1 0.108  top 10 0.395
+  near merges only             MRR 0.192  top 1 0.142  top 10 0.247
+  Adamic-Adar                  MRR 0.184  top 1 0.105  top 10 0.363
+  shortest path                MRR 0.171  top 1 0.092  top 10 0.397
+  shared neighbours            MRR 0.157  top 1 0.081  top 10 0.359
+  popularity (degree)          MRR 0.154  top 1 0.079  top 10 0.305
+  RCD gain                     MRR 0.146  top 1 0.082  top 10 0.270
+  random                       MRR 0.127  top 1 0.062  top 10 0.225
+  merges + points minus word overlap: -0.059 [-0.157, +0.037]
+  merges + points minus random walk (PageRank): +0.025 [-0.028, +0.078]
+  merges + points minus random: +0.125 [+0.072, +0.181]
+  merges + points + futures minus merges + points: +0.016 [+0.007, +0.027]
+  merges + points + futures minus merges + points + shuffled: +0.016 [-0.001, +0.034]
+  merges + points minus near merges only: +0.061 [+0.032, +0.095]
+  merges + points + 1/relations minus merges + points: +0.017 [+0.009, +0.027]
+  merges + points + futures minus merges + points + 1/relations: -0.001 [-0.006, +0.004]
