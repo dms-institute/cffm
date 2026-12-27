@@ -1,6 +1,6 @@
 # CFFM — Cognitive Flow Field Model
 
-An open empirical investigation from the **DMS Institute** (`dmsinstitute.org`) into whether intelligence can emerge from **flow fields operating over a geometric or compositional world model**, rather than from token-predicting language models.
+An open empirical implementation from the **DMS Institute** (`dmsinstitute.org`) of [Geometric Cognition](https://github.com/dms-institute/geometric-cognition), testing whether intelligence can emerge from **FEL-constrained spatiotemporal flow fields** operating over a geometric/compositional world model ([dmst-wm](https://github.com/dms-institute/dmst-wm)) rather than from token-predicting language models.
 
 ## Core Idea
 
