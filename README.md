@@ -2,6 +2,8 @@
 
 An open empirical implementation from the **DMS Institute** (`dmsinstitute.org`) of [Geometric Cognition](https://github.com/dms-institute/geometric-cognition), testing whether intelligence can emerge from **FEL-constrained spatiotemporal flow fields** operating over a geometric/compositional world model ([dmst-wm](https://github.com/dms-institute/dmst-wm)) rather than from token-predicting language models.
 
+📄 **Technical Report (v0.1):** [`docs/CFFM_v0.1_REPORT.md`](docs/CFFM_v0.1_REPORT.md)
+
 ## Core Idea
 
 - **Intelligence as dynamics over concepts:** Thinking is modeled as trajectories through a structured conceptual/world-model space, not next-token prediction.
@@ -29,7 +31,8 @@ We have tested five progressively closer implementations of this idea on a lapto
 
 | Method | Avg. checks | Solved |
 |---|---:|---:|
-| **FEL bidirectional wave (fixed 16×16 spatiotemporal field)** | **47.0** | **65.0%** (52/80) |
+| **FEL bidirectional wave (fixed 16×16 per-verb field, 118 MB)** | **47.0** | **65.0%** (52/80) |
+| **Nonlinear single shared FEL field (16×16, zero per-verb matrices, 9.2 MB)** | **52.0** | **63.7%** (51/80) |
 | Unconstrained bidirectional wave (fixed 16×16 field) | 47.6 | 65.0% (52/80) |
 | Plain shortest-path search + concept-merge guesses | 54.4 | 62.5% (50/80) |
 | Plain shortest-path search + popular links | 56.8 | 57.5% (46/80) |
@@ -48,7 +51,10 @@ We have tested five progressively closer implementations of this idea on a lapto
 - **Learning across puzzles** (−6.0 checks per puzzle, 95% CI [−11.2, −1.4]).
 - **Openness weighting (`1/relations`)** gave a small, consistent gain on hidden-fact ranking (+0.006 MRR over unweighted, +0.005 over shuffled control).
 
-Full raw experiment logs are preserved in [`docs/EXPERIMENTS_LOG.md`](docs/EXPERIMENTS_LOG.md) and [`docs/F1_3D_VOLTAGE_FIELD.md`](docs/F1_3D_VOLTAGE_FIELD.md).
+**Continuous creativity radius sweep (`src/test_radius_sweep.py`, `results/results_radius_sweep.txt`):**
+Restricting each concept motif in the fixed `16×16` `FELField` to temporarily merge with at most its `r` nearest geometric neighbors scales solves smoothly (**0% → 2.5% → 5.0% → 13.8% → 20.0% → 27.5% → 28.8% → 38.8%** for `r = 0..40`, and **65.0%** across the full field), while keeping FEL-illegal proposals at **0.00%** and compute roughly flat (~290 ms/puzzle on CPU).
+
+Full v0.1 write-up: [`docs/CFFM_v0.1_REPORT.md`](docs/CFFM_v0.1_REPORT.md). Raw experiment logs are preserved in [`docs/EXPERIMENTS_LOG.md`](docs/EXPERIMENTS_LOG.md) and [`docs/F1_3D_VOLTAGE_FIELD.md`](docs/F1_3D_VOLTAGE_FIELD.md).
 
 ---
 

@@ -1,0 +1,12 @@
+=== Test A: 10-Fold Hidden-Fact Prediction (Nonlinear Single Shared Field, Zero Per-Verb Matrices) ===
+  Grid 16x16 (M=256, beta=10.0, RAM 11.25 MB) | MRR 0.0829 | top-10 0.1505 | FEL-legal 0.9941
+  Grid 16x16 (M=256, beta=16.0, RAM 11.25 MB) | MRR 0.0836 | top-10 0.1523 | FEL-legal 0.9941
+  Grid 24x24 (M=576, beta=10.0, RAM 25.30 MB) | MRR 0.0895 | top-10 0.1722 | FEL-legal 0.9941
+  Grid 24x24 (M=576, beta=16.0, RAM 25.30 MB) | MRR 0.0890 | top-10 0.1674 | FEL-legal 0.9941
+
+=== Test B: 80-Puzzle Multi-Hop Path Finding (Nonlinear Single Shared 16x16 Field) ===
+  nonlinear_shared (9.18 MB) |  52.0 checks | solved 0.637 (51/80) | by_len 2:0.95 3:0.72 4:0.58 5:0.32
+  Ref per-verb fel_wave (118 MB) : 47.0 checks | solved 0.650 (52/80)
+  Ref Plain Dijkstra (BigLoop)   : 54.4 checks | solved 0.625 (50/80)
+
+Done in 98.1s

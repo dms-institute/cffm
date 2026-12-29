@@ -1,0 +1,29 @@
+Official GSM8K test set: 1319 problems
+
+=== Radius 0: exact FEL only (existing baseline, honest abstention) (9.40s, 7.13 ms/problem) ===
+  Bound:    0 / 1319 | Correct:    0 / 1319 (0.00%) | Precision when bound:   0.0% | Solved via bridge: 0
+  Top abstain reasons: [('no_exact_binding', 1319)]
+
+=== Radius 1: + clause interpolation (3 core FEL primitives) (0.09s, 0.07 ms/problem) ===
+  Bound:    1 / 1319 | Correct:    1 / 1319 (0.08%) | Precision when bound: 100.0% | Solved via bridge: 0
+  Top abstain reasons: [('unparsed_question', 917), ('ungrounded_clause', 321), ('no_question', 78), ('missing_initial_for_release', 1)]
+  Sample solved:
+    [#1150, bridged=0] pred=21 gold=21 | Patricia has 30 roses. She gave 24 roses to her mother. She bought 15 more roses.  How many roses did she have...
+
+=== Radius 2: + FEL-checked verb/preposition bridging & unit-rate selling (4 primitives) (0.11s, 0.08 ms/problem) ===
+  Bound:    3 / 1319 | Correct:    3 / 1319 (0.23%) | Precision when bound: 100.0% | Solved via bridge: 2
+  Top abstain reasons: [('unparsed_question', 917), ('ungrounded_clause', 318), ('no_question', 78), ('missing_initial_for_release', 2)]
+  Sample solved:
+    [#0, bridged=3] pred=18 gold=18 | Janet’s ducks lay 16 eggs per day. She eats three for breakfast every morning and bakes muffins for her friend...
+    [#81, bridged=1] pred=17 gold=17 | Charlie had 10 stickers. He bought 21 stickers from a store in the mall and got 23 stickers for his birthday. ...
+    [#1150, bridged=0] pred=21 gold=21 | Patricia has 30 roses. She gave 24 roses to her mother. She bought 15 more roses.  How many roses did she have...
+
+=== Radius 3: + hierarchical unit-ratio composition (5 primitives) (0.11s, 0.08 ms/problem) ===
+  Bound:    3 / 1319 | Correct:    3 / 1319 (0.23%) | Precision when bound: 100.0% | Solved via bridge: 2
+  Top abstain reasons: [('unparsed_question', 917), ('ungrounded_clause', 317), ('no_question', 78), ('missing_initial_for_release', 2)]
+  Sample solved:
+    [#0, bridged=3] pred=18 gold=18 | Janet’s ducks lay 16 eggs per day. She eats three for breakfast every morning and bakes muffins for her friend...
+    [#81, bridged=1] pred=17 gold=17 | Charlie had 10 stickers. He bought 21 stickers from a store in the mall and got 23 stickers for his birthday. ...
+    [#1150, bridged=0] pred=21 gold=21 | Patricia has 30 roses. She gave 24 roses to her mother. She bought 15 more roses.  How many roses did she have...
+
+Done in 9.7s
