@@ -1,0 +1,14 @@
+=== DMST World Model (780 concepts) (N=780 concepts, 13 carriers, 16x16=256 units, 9.0s) ===
+  Before plasticity (random): carrier crosstalk 0.1804 | FEL AUC 0.4893
+  After  40 local epochs    : carrier crosstalk 0.041871 | gap: min_pos=0.245 vs max_neg=0.114
+  Zero-shot FEL validity    : AUC 1.0000 | acc  99.8% (legal E=0.946 vs illegal E=0.000)
+  Concept identity intact   : 100.0% self-decoding (mean max off-diag=0.508)
+  Noisy novel recall σ=6    : lookup  53.7% ( 68.3% legal) -> learned FEL-field  71.7% (100.0% legal)
+
+=== ConceptNet World Model (10,000 concepts) (N=10000 concepts, 4 carriers, 16x16=256 units, 82.2s) ===
+  Before plasticity (random): carrier crosstalk 0.0788 | FEL AUC 0.4968
+  After  40 local epochs    : carrier crosstalk 0.000239 | gap: min_pos=0.593 vs max_neg=0.113
+  Zero-shot FEL validity    : AUC 1.0000 | acc 100.0% (legal E=0.950 vs illegal E=0.000)
+  Concept identity intact   : 100.0% self-decoding (mean max off-diag=0.406)
+  Noisy novel recall σ=6    : lookup  20.7% ( 81.7% legal) -> learned FEL-field  23.7% (100.0% legal)
+

@@ -54,6 +54,12 @@ We have tested five progressively closer implementations of this idea on a lapto
 **Continuous creativity radius sweep (`src/test_radius_sweep.py`, `results/results_radius_sweep.txt`):**
 Restricting each concept motif in the fixed `16×16` `FELField` to temporarily merge with at most its `r` nearest geometric neighbors scales solves smoothly (**0% → 2.5% → 5.0% → 13.8% → 20.0% → 27.5% → 28.8% → 38.8%** for `r = 0..40`, and **65.0%** across the full field), while keeping FEL-illegal proposals at **0.00%** and compute roughly flat (~290 ms/puzzle on CPU).
 
+**10,000-concept external ConceptNet scaling (`src/large_concept_wm.py`, `src/test_scale_10k.py`, `results/results_scale_10k.txt`):**
+Packing **10,000** ConceptNet concepts (39.1× superposition) into a fixed `16×16` (256-unit) single shared nonlinear FEL field uses **38.1 MB RAM** (312× less than dense `BigLoop`'s 11.9 GB), maintains **100.0% zero-shot FEL validity (1.000 AUC)** and **0.00% FEL-illegal** hidden-fact propagation (**0.0744 MRR** in **1.84 ms/query**).
+
+**Local Hebbian + lateral anti-Hebbian plasticity (`src/test_plasticity.py`, `results/results_plasticity.txt`):**
+Starting from completely random motifs and carriers (zero `QR`, zero SVD, zero backprop), 40 epochs of purely local Oja alignment + lateral anti-Hebbian inhibition + homeostatic identity preservation self-organize the FEL carriers from coin-flip (`0.49` AUC) to **1.0000 AUC** (`99.8%` acc on 780 DMST concepts, **100.0%** on 10,000 ConceptNet concepts, crosstalk `0.00024`), beating nearest-concept lookup on noisy novel recall (`σ = 6`) by **+18.0 pts** on DMST (**71.7% vs. 53.7%**, 100% FEL-legal) and **23.7% vs. 20.7%** (100% FEL-legal) at 10,000 concepts.
+
 Full v0.1 write-up: [`docs/CFFM_v0.1_REPORT.md`](docs/CFFM_v0.1_REPORT.md). Raw experiment logs are preserved in [`docs/EXPERIMENTS_LOG.md`](docs/EXPERIMENTS_LOG.md) and [`docs/F1_3D_VOLTAGE_FIELD.md`](docs/F1_3D_VOLTAGE_FIELD.md).
 
 ---

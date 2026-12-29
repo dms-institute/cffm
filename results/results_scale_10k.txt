@@ -1,0 +1,26 @@
+=== Scaling FELField + Single Shared Nonlinear Field from 2,500 to 10,000 Concepts ===
+
+N= 2500 concepts ( 1205 facts,  7 verbs, M=256 units =  9.8x superpos)
+  RAM:  13.39 MB (vs dense BigLoop:   0.7 GB!)
+  Zero-shot FEL validity : AUC 1.0000 | acc 100.0% (legal E=0.950 vs illegal E=0.000)
+  Noisy novel recall σ=6 : lookup  36.7% ( 87.0% legal) -> FEL-field  40.0% (100.0% legal)
+  Hidden-fact propagation: MRR 0.0572 | top-10  12.5% | FEL-illegal 0.00% | 0.51 ms/query (24.2s)
+
+N= 5000 concepts ( 1972 facts,  8 verbs, M=256 units = 19.5x superpos)
+  RAM:  23.67 MB (vs dense BigLoop:   3.0 GB!)
+  Zero-shot FEL validity : AUC 1.0000 | acc 100.0% (legal E=0.950 vs illegal E=0.000)
+  Noisy novel recall σ=6 : lookup  25.0% ( 83.7% legal) -> FEL-field  29.7% (100.0% legal)
+  Hidden-fact propagation: MRR 0.0666 | top-10  12.2% | FEL-illegal 0.00% | 0.66 ms/query (42.8s)
+
+N=10000 concepts ( 2636 facts,  8 verbs, M=256 units = 39.1x superpos)
+  RAM:  38.10 MB (vs dense BigLoop:  11.9 GB!)
+  Zero-shot FEL validity : AUC 1.0000 | acc 100.0% (legal E=0.950 vs illegal E=0.000)
+  Noisy novel recall σ=6 : lookup  21.0% ( 82.7% legal) -> FEL-field  24.0% (100.0% legal)
+  Hidden-fact propagation: MRR 0.0744 | top-10  11.0% | FEL-illegal 0.00% | 1.84 ms/query (92.9s)
+
+--- Same 10,000 concepts on 24x24 (576 units) ---
+N=10000 concepts ( 2636 facts,  8 verbs, M=576 units = 17.4x superpos)
+  RAM:  85.73 MB (vs dense BigLoop:  11.9 GB!)
+  Zero-shot FEL validity : AUC 1.0000 | acc 100.0% (legal E=0.951 vs illegal E=0.000)
+  Noisy novel recall σ=6 : lookup  71.7% ( 99.3% legal) -> FEL-field  70.3% (100.0% legal)
+  Hidden-fact propagation: MRR 0.0352 | top-10   8.0% | FEL-illegal 0.00% | 1.81 ms/query (59.6s)
