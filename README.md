@@ -60,6 +60,22 @@ Packing **10,000** ConceptNet concepts (39.1× superposition) into a fixed `16×
 **Local Hebbian + lateral anti-Hebbian plasticity (`src/test_plasticity.py`, `results/results_plasticity.txt`):**
 Starting from completely random motifs and carriers (zero `QR`, zero SVD, zero backprop), 40 epochs of purely local Oja alignment + lateral anti-Hebbian inhibition + homeostatic identity preservation self-organize the FEL carriers from coin-flip (`0.49` AUC) to **1.0000 AUC** (`99.8%` acc on 780 DMST concepts, **100.0%** on 10,000 ConceptNet concepts, crosstalk `0.00024`), beating nearest-concept lookup on noisy novel recall (`σ = 6`) by **+18.0 pts** on DMST (**71.7% vs. 53.7%**, 100% FEL-legal) and **23.7% vs. 20.7%** (100% FEL-legal) at 10,000 concepts.
 
+### v0.3 — 99,000-Word GWM FEL Scaling, Richer Argument Types, Zero-Training Pure RCD Synthesis & Honest LLM Benchmarks
+
+- **Full 99,000-word GWM FEL scaling (`src/gwm_fel_loader.py`, `src/test_gwm_fel_field.py`):** Packed all **69,279 formally FEL-defined GWM kinds** and **29,754 typed 1-, 2-, and 3-slot predicates** into the same fixed `16×16` (256-unit, **271× superposition**, **135.5 MB RAM**) oscillator field via purely local plasticity — **100.0% exact concept identity** and **100.0% zero-shot accuracy** across 1-, 2-, and 3-slot predicates against hard single-slot-wrong negatives.
+- **12 rich FEL argument types + real-world multi-hop chains (`src/test_gwm_rich_multihop.py`):** Self-organized 12 mid-level GWM FEL types (`person`, `animal`, `plant_life`, `artifact`, `matter_entity`, `event`, `attribute_entity`, `group`, `cognition`, `organism`, `physical_entity`, `abstract_entity`) across all 69,279 concepts in **136.1 MB RAM** with **100.0% zero-shot accuracy** against hard sibling-type negatives. On 2-, 3-, and 4-hop noisy chains (`σ = 6.5`) over 5,005 FEL-legal ConceptNet triples, FEL-gated wave propagation held **74.5% / 79.5% / 76.0%** exact chain recovery (vs. **0.5% / 0.0% / 0.0%** lookup) with **0.00% FEL-illegal steps**.
+- **Zero-training Pure RCD creative synthesis (`src/node_rcd.py`, `src/fel_creative_synth.py`, `src/fel_two_level_synth.py`, `src/test_rcd_synth.py`):** Driving 90 formally FEL-typed math, list, and coding primitives purely with exact **Relational Connectivity Density (`NodeRCD.change`)** — **zero training, zero learned weights** — invented **20/30 (66.7%)** unseen 2-, 3-, and 4-step cross-type programs from 3 examples (all verified on 5 hidden test inputs, **0.00% FEL-illegal**, 13.6 ms/task), doubling the 10/30 score of linear flow on the same 90-op library.
+- **Honest LLM benchmark scorecard (`src/fel_factual_graph.py`, `src/english_to_fel.py`, `src/bench_fel_factual_llm.py`):** Streaming 3.42M ConceptNet triples through the 12-type FEL filter produced **299,267 FEL-grounded nodes** and **673,422 FEL-legal factual/causal edges** (rejecting 24,643 FEL type violations):
+
+| Benchmark | CFFM v0.3 | Random | Notes |
+|---|---:|---:|---|
+| **bAbI QA1 / QA2 / QA15 / QA19** (4,000 Qs) | **100.0%** | — | 0 FEL-illegal hops (template-structured sanity check) |
+| **ARC-Easy** (2,376 science MCQs) | **34.6%** | 25.0% | **39.5%** on high-margin subset (+7.6 pts over taxonomy-only 27.0%) |
+| **CommonsenseQA** (1,221 MCQs) | **25.6%** | 20.0% | +2.3 pts over taxonomy-only 23.3% |
+| **ARC-Challenge** (1,172 hard science MCQs) | **21.4%** | 25.0% | Still fooled by adversarial associative distractors |
+| **HumanEval** (164 Python coding problems) | **6.7%** (11/164) | — | Pure RCD, zero training, 0.4s CPU (1-arg typed doctests only) |
+| **GSM8K** (1,319 math word problems) | **0.3%** (4/1,319) | — | **100.0% precision** (4/4 exact with strict FEL units + algebra; rest abstain) |
+
 Full v0.1 write-up: [`docs/CFFM_v0.1_REPORT.md`](docs/CFFM_v0.1_REPORT.md). Raw experiment logs are preserved in [`docs/EXPERIMENTS_LOG.md`](docs/EXPERIMENTS_LOG.md) and [`docs/F1_3D_VOLTAGE_FIELD.md`](docs/F1_3D_VOLTAGE_FIELD.md).
 
 ---

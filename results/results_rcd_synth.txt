@@ -1,0 +1,41 @@
+Pure RCD-Driven FEL Synthesizer: 90 math/list/code primitives, ZERO training, ZERO learned weights, 0.00% FEL-illegal!
+
+  Pure RCD (budget= 150) | Hidden-Verified:  6/30 ( 20.0%) [math  1/10, list  4/10, code  1/10] | FEL-illegal: 0.00% | avg evals:  124.4 |  11.8 ms/task
+  Pure RCD (budget= 600) | Hidden-Verified: 20/30 ( 66.7%) [math  5/10, list  8/10, code  7/10] | FEL-illegal: 0.00% | avg evals:  324.5 |  28.2 ms/task
+  Pure RCD (budget=1500) | Hidden-Verified: 20/30 ( 66.7%) [math  5/10, list  8/10, code  7/10] | FEL-illegal: 0.00% | avg evals:  393.3 |  33.7 ms/task
+
+  All 20 brand-new programs invented by Pure RCD (0 training, verified on 5 hidden inputs):
+    [math] 2x + 3                              => mul_2 -> add_3
+    [math] (x + 3) * 2                         => add_3 -> mul_2
+    [math] 1 / (x + 3)                         => add_3 -> recip
+    [math] -2x - 3                             => mul_2 -> add_3 -> neg
+    [math] x^2 + 1                             => sq -> add_1
+    [list] sorted positive values              => flt_pos -> sort_asc
+    [list] descending negative values          => flt_neg -> sort_desc
+    [list] nonzero absolute values             => flt_nz -> map_abs
+    [list] cumulative absolute magnitude       => map_abs -> cumsum
+    [list] positive increments                 => diffs -> flt_pos
+    [list] unique doubled evens                => flt_even -> uniq_sort -> map_dbl
+    [list] sum of positive values              => flt_pos -> sum_l
+    [list] count of unique values              => uniq_sort -> len_l
+    [code] clean sentence from snake_case      => us_to_sp -> strip -> capitalize
+    [code] uppercase dash slug                 => strip -> sp_to_dash -> upper
+    [code] compact lowercase id                => no_spaces -> lower
+    [code] sorted lowercase dash words         => split_ws -> sort_strs -> join_dash -> lower
+    [code] deduped lowercase words             => split_ws -> dedup_strs -> join_sp -> lower
+    [code] reverse trimmed lowercase           => strip -> lower -> rev_str
+    [code] length without spaces               => no_spaces -> len_s
+
+=== Official HumanEval (164 Problems, Pure RCD, ZERO Training) ===
+  HumanEval: 11/164 passed official hidden tests (6.7% pass@1 | 50 1-arg typed doctests) in 0.5s
+    * HumanEval/9    (rolling_max                 ) => run_max
+    * HumanEval/16   (count_distinct_characters   ) => uniq_ch_ci
+    * HumanEval/23   (strlen                      ) => len_s
+    * HumanEval/27   (flip_case                   ) => swapcase
+    * HumanEval/30   (get_positive                ) => flt_pos
+    * HumanEval/31   (is_prime                    ) => is_prime
+    * HumanEval/34   (unique                      ) => uniq_sort
+    * HumanEval/35   (max_element                 ) => max_l
+    * HumanEval/42   (incr_list                   ) => map_inc
+    * HumanEval/48   (is_palindrome               ) => is_palin
+    * HumanEval/51   (remove_vowels               ) => no_vowels
