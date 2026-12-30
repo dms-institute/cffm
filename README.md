@@ -1,15 +1,17 @@
 # CFFM — Cognitive Flow Field Model
 
-An open empirical implementation from the **DMS Institute** (`dmsinstitute.org`) of [Geometric Cognition](https://github.com/dms-institute/geometric-cognition), testing whether intelligence can emerge from **FEL-constrained spatiotemporal flow fields** operating over a geometric/compositional world model ([dmst-wm](https://github.com/dms-institute/dmst-wm)) rather than from token-predicting language models.
+An open empirical implementation from the **[DMS Institute](https://dmsinstitute.org)** of [Geometric Cognition](https://github.com/dms-institute/geometric-cognition), testing whether intelligence can emerge from **FEL-constrained spatiotemporal flow fields** operating over a geometric/compositional world model ([dmst-wm](https://github.com/dms-institute/dmst-wm)) rather than from token-predicting language models.
 
 📄 **Technical Report (v0.1):** [`docs/CFFM_v0.1_REPORT.md`](docs/CFFM_v0.1_REPORT.md)
+
+New contributors: see [START_HERE.md](START_HERE.md).
 
 ## Core Idea
 
 - **Intelligence as dynamics over concepts:** Thinking is modeled as trajectories through a structured conceptual/world-model space, not next-token prediction.
 - **Hierarchical compositionality:** Concepts are composed of other concepts and their relations; collections of points can act as points at higher levels.
 - **Creativity & reasoning:** Creativity corresponds to proposing temporary connections (concept merges: *"what if X behaves like Y?"*) across semantic distance; reasoning tests those temporary connections against a goal and keeps what holds up.
-- **Language is only an interface:** A thin grammar/type layer (`FEL`, Formalized English Logic) translates between natural-language questions and the underlying world model.
+- **Language is only an interface:** A thin grammar/type layer (`FEL`, Formal English Language) translates between natural-language questions and the underlying world model.
 
 ---
 
