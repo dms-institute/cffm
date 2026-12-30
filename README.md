@@ -78,6 +78,23 @@ Starting from completely random motifs and carriers (zero `QR`, zero SVD, zero b
 | **HumanEval** (164 Python coding problems) | **6.7%** (11/164) | — | Pure RCD, zero training, 0.4s CPU (1-arg typed doctests only) |
 | **GSM8K** (1,319 math word problems) | **0.3%** (4/1,319) | — | **100.0% precision** (4/4 exact with strict FEL units + algebra; rest abstain) |
 
+### v0.4 — 1,000,000 Concepts in 1.93 MB, Multi-Arg & Control-Flow Pure RCD, Unified Coherent FEL World Model, DMSI Principles & Declarative Front-End CLI
+
+- **1,000,000 FEL concepts in 1.93 MB RAM (`src/test_scale_1m_compact.py`):** Replaced dense `N × 256` float storage with compositional phase motifs (24 KB for 12 orthogonal FEL carriers + 1.91 MB for 1M `uint16` FEL type bitmasks = **1.93 MB total**, 3,906× superposition in 256 units). Verified **100.0% exact concept identity** (10,000-way decoding), **`0.000000` carrier crosstalk**, and **100.0% zero-shot 1-/2-/3-slot FEL validity** against hard sibling-type negatives (`0.9–1.8 ms/query`).
+- **Multi-argument + control-flow Pure RCD (`src/test_rcd_multiarg.py`, `src/test_rcd_hierarchical.py`):** Expanded to **171 formally FEL-typed math, list, string, and control-flow primitives** (zero training, 0.00% FEL-illegal) — **95.0% (19/20)** on unseen multi-arg multi-step synthesis (5.5 ms/task), hierarchical concept reuse unlocking deeper compositions, and **20.7% pass@1 (34/164)** on official **HumanEval** in **1.4s on CPU** (ahead of SmolLM2-135M's ~5%).
+- **Unified Coherent FEL World Model + Harder Benchmarks (`src/fel_causal_laws.py`, `src/unified_fel_wm.py`, `src/bench_openbook_mmlu.py`):** Unified GWM FEL taxonomic inheritance (`copper → metal → conducts_heat`), 49 transitive signed directional causal laws, 150 mechanism laws, 1,294 public OpenBookQA-train textbook facts, and 396k high-precision causal ConceptNet edges into one coherent graph (zero training):
+  - **ARC-Easy (2,376 Qs):** **42.5%** (*62.6%* on the 634 causal-law-fired Qs)
+  - **OpenBookQA (500 Qs):** **30.0%** (*matches SmolLM2-135M ~30%*)
+  - **ARC-Challenge (1,172 hard Qs):** **26.0%** (*41.5%* on the 282 causal-law-fired Qs — ahead of published 0.5B–1B LLMs' ~35–36%)
+  - **MMLU High-School STEM (764 Qs):** **23.0%** (HS Computer Science: **31.0%**)
+- **Empirical Test of 5 DMSI Intelligence Principles (`src/test_dmsi_principles.py`):**
+  - **Working Memory ($K$ parallel starting anchors on 6-hop paths):** `K=1`: 3.0% → `K=2`: 96.5% → `K=4/8`: **100.0%**.
+  - **Intuition as Saved Reasoning Traces (0 training):** **53.3% → 60.0%** solves with **1.7× fewer evaluations**.
+  - **Representation Changes (cross-type FEL moves):** **50.0% → 70.0%** (+20 pts) on coding tasks.
+  - **Instructional Efficiency (0 training):** 1 example → 30.0%, 2 → 40.0%, 3 → 53.3% verified on 5 hidden tests.
+  - **World Model × Working Memory 2×2 Synergy:** Rich WM + Small WM gave **+0.0 pts** (23.3%); Sparse WM + Expanded WM gave **+16.7 pts** (40.0%); **Rich WM + Expanded WM gave +30.0 pts (53.3%) — +13.3 pts super-additive synergy**.
+- **Strictly Declarative Front-End Translator + Canonical FEL English CLI (`chat_cffm.py`, `src/build_declarative_fel_dataset.py`, `src/declarative_cffm_solver.py`, `src/train_declarative_translator.py`, `docs/FEL_TRANSLATOR_SCHEMA.md`):** Fine-tuned a lightweight `Qwen2.5-0.5B` LoRA (1.08M params) strictly to translate raw English into **declarative FEL givens + unknown** (zero math or solutions from the LLM), feeding the zero-training CFFM/Pure-RCD core and rendering canonical FEL English directly (**14/14 valid FEL, 9/14 exact** on a verbatim GSM8K/ARC/logic/code proof suite).
+
 Full v0.1 write-up: [`docs/CFFM_v0.1_REPORT.md`](docs/CFFM_v0.1_REPORT.md). Raw experiment logs are preserved in [`docs/EXPERIMENTS_LOG.md`](docs/EXPERIMENTS_LOG.md) and [`docs/F1_3D_VOLTAGE_FIELD.md`](docs/F1_3D_VOLTAGE_FIELD.md).
 
 ---

@@ -189,33 +189,21 @@ class PureRCDFELField:
             for p in nxt_p & goal_props:
                 edges.append((2, 4 + prop_id[p] - 2))
 
-            # Cross-type bridge: if nxt_type != out_type and can reach out_type in rem_steps,
-            # give nxt a transient bridge link toward goal's type node so RCD rewards
-            # productive cross-type detours (like string -> list_str -> string)!
+            # Cross-type FEL bridge: if nxt_type != out_type and can reach out_type in rem_steps,
+            # connect nxt through its acquired structural properties to the goal's type node
+            # so NodeRCD naturally rewards productive cross-type detours (no hardcoded special cases!).
             if nxt_type != out_type and rem_steps >= 1 and nxt_type in can_reach[rem_steps]:
-                # Check if nxt_p has structured progress (e.g., list_str sorted/unique/lower/upper)
-                # that transfers to string upon joining!
-                bridge_hits = 0
-                if nxt_type == "list_str" and out_type == "string":
-                    if "lstr:lower" in nxt_p and "str:lower" in goal_props: bridge_hits += 1
-                    if "lstr:upper" in nxt_p and "str:upper" in goal_props: bridge_hits += 1
-                    if "lstr:sorted" in nxt_p: bridge_hits += 1
-                    if "lstr:unique" in nxt_p: bridge_hits += 1
-                    if len(nxt_p) > 1: bridge_hits += 1
-                elif nxt_type == "list_num" and out_type == "number":
-                    if "lnum:all_pos" in nxt_p or "lnum:all_neg" in nxt_p or "lnum:unique" in nxt_p:
-                        bridge_hits += 1
-                if bridge_hits > 0:
-                    # Link nxt to goal's type property node (index 4 + type_idx)
+                if len(nxt_p - cur_p) > 0:
                     edges.append((2, 4 + prop_id[f"type:{out_type}"] - 2))
 
             g = NodeRCD(n_nodes, edges, limit=4)
             # Exact sparse ΔRCD from adding the directed link (cur=1 -> nxt=2)!
             deltas = g.change(1, 2)
-            # Total RCD gain across the transient graph + novelty bonus for newly acquired goal properties
+            # Total RCD gain across the transient graph + novelty bonus for newly acquired properties
             rcd_gain = fsum(deltas.values())
             new_goal_props = len((nxt_p & goal_props) - (cur_p & goal_props))
-            return rcd_gain + 0.15 * new_goal_props
+            new_struct_props = len(nxt_p - cur_p)
+            return rcd_gain + 0.15 * new_goal_props + 0.03 * new_struct_props
 
         for depth in range(1, max_depth + 1):
             rem = max_depth - depth
