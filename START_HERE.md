@@ -35,4 +35,4 @@ Report results that go against the model as plainly as ones that support it.
 
 ## Who to ask
 
-David (DMSI). Open an issue on DMSI Git for questions.
+David (DMSI). Ask in your pull request, or email contact@dmsinstitute.org.
