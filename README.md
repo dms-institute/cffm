@@ -54,7 +54,7 @@ We have tested five progressively closer implementations of this idea on a lapto
 - **Openness weighting (`1/relations`)** gave a small, consistent gain on hidden-fact ranking (+0.006 MRR over unweighted, +0.005 over shuffled control).
 
 **Continuous creativity radius sweep (`src/test_radius_sweep.py`, `results/results_radius_sweep.txt`):**
-Restricting each concept motif in the fixed `16×16` `FELField` to temporarily merge with at most its `r` nearest geometric neighbors scales solves smoothly (**0% → 2.5% → 5.0% → 13.8% → 20.0% → 27.5% → 28.8% → 38.8%** for `r = 0..40`, and **65.0%** across the full field), while keeping FEL-illegal proposals at **0.00%** and compute roughly flat (~290 ms/puzzle on CPU).
+Restricting each concept motif in the fixed `16×16` `FELField` to temporarily merge with at most its `r` nearest geometric neighbors gave the following solve rates (**0% → 2.5% → 2.5% → 5.0% → 13.8% → 20.0% → 27.5% → 28.8% → 38.8%** for `r = 0, 1, 2, 4, 8, 12, 16, 20, 40`, and **65.0%** across the full field), while keeping FEL-illegal proposals at **0.00%**. [CPU timings](results/results_radius_sweep.txt) ranged from 272.4 to 508.6 ms per puzzle for the tested radii from 2 to 40.
 
 **10,000-concept external ConceptNet scaling (`src/large_concept_wm.py`, `src/test_scale_10k.py`, `results/results_scale_10k.txt`):**
 Packing **10,000** ConceptNet concepts (39.1× superposition) into a fixed `16×16` (256-unit) single shared nonlinear FEL field uses **38.1 MB RAM** (312× less than dense `BigLoop`'s 11.9 GB), maintains **100.0% zero-shot FEL validity (1.000 AUC)** and **0.00% FEL-illegal** hidden-fact propagation (**0.0744 MRR** in **1.84 ms/query**).

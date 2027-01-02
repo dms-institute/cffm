@@ -10,7 +10,7 @@ Repository: [`dms-institute/cffm`](https://github.com/dms-institute/cffm) · The
 
 We investigate whether reasoning and creativity can emerge from continuous flow fields operating over a structured geometric world model, without next-token language modeling. Across four initial prototypes—learned hierarchy flow over embeddings, a 3D voltage grid, a 3D-field sheaf, and a discrete 5-state graph flow beam—unconstrained field dynamics consistently lost to simpler standard baselines (direct classifiers, MLPs, plain sheaves, and Dijkstra shortest-path search).
 
-The decisive turning point was embedding **Formal English Language (FEL)** type constraints directly into the spatiotemporal oscillator dynamics rather than treating FEL as an external classifier or training label. In a fixed-size 2D complex oscillator field (`12×12` to `24×24` units holding 780 DMST concepts in distributed superposition), physical FEL resonance gates achieve **100.0% zero-shot FEL validity** (1.000 AUC at 144 units / 39 MB RAM), beat nearest-concept lookup on never-seen legal pairings under heavy noise by **+10 to +16 percentage points**, maintain **0.00% illegal states** and **9× higher exact survival** (50.0% vs. 5.6%) across 4-hop noisy compositional chains, and beat plain Dijkstra shortest-path search on an 80-puzzle DMST multi-hop benchmark (**65.0% solved in 47.0 checks** vs. Dijkstra's **62.5% in 54.4 checks**; **63.7% in 52.0 checks** using a **9.2 MB** single shared nonlinear field with zero per-verb matrices). Sweeping a continuous geometric **creativity radius** `r = 0..40` increases solves monotonically (`0.0% → 38.8% → 65.0%`) while holding FEL-illegal proposals at **0.00%** and keeping compute roughly flat (~290 ms/puzzle on CPU).
+The decisive turning point was embedding **Formal English Language (FEL)** type constraints directly into the spatiotemporal oscillator dynamics rather than treating FEL as an external classifier or training label. In a fixed-size 2D complex oscillator field (`12×12` to `24×24` units holding 780 DMST concepts in distributed superposition), physical FEL resonance gates achieve **100.0% zero-shot FEL validity** (1.000 AUC at 144 units / 39 MB RAM), beat nearest-concept lookup on never-seen legal pairings under heavy noise by **+10 to +16 percentage points**, maintain **0.00% illegal states** and **9× higher exact survival** (50.0% vs. 5.6%) across 4-hop noisy compositional chains, and beat plain Dijkstra shortest-path search on an 80-puzzle DMST multi-hop benchmark (**65.0% solved in 47.0 checks** vs. Dijkstra's **62.5% in 54.4 checks**; **63.7% in 52.0 checks** using a **9.2 MB** single shared nonlinear field with zero per-verb matrices). Sweeping a continuous geometric **creativity radius** `r = 0..40` raised the solve rate from 0.0% to 38.8% (65.0% with the full field) while holding FEL-illegal proposals at **0.00%**.
 
 ---
 
@@ -104,6 +104,7 @@ Restricting each concept motif in the `16×16` `FELField` to temporarily merge w
 |---:|---:|---:|---:|---:|---|
 | 0 | 0.0% (0/80) | 100.0 | **0.00%** | 27.6 ms | 0% / 0% / 0% / 0% |
 | 1 | 2.5% (2/80) | 97.5 | **0.00%** | 196.5 ms | 0% / 6% / 4% / 0% |
+| 2 | 2.5% (2/80) | 97.5 | **0.00%** | 292.6 ms | 0% / 6% / 4% / 0% |
 | 4 | 5.0% (4/80) | 95.1 | **0.00%** | 296.5 ms | 11% / 6% / 4% / 0% |
 | 8 | 13.8% (11/80) | 87.3 | **0.00%** | 272.4 ms | 26% / 11% / 8% / 11% |
 | 12 | 20.0% (16/80) | 81.7 | **0.00%** | 300.2 ms | 32% / 22% / 17% / 11% |
@@ -112,7 +113,7 @@ Restricting each concept motif in the `16×16` `FELField` to temporarily merge w
 | 40 | **38.8% (31/80)** | **67.7** | **0.00%** | **289.3 ms** | 47% / 28% / 46% / 32% |
 | Full field ($r = \text{all}$) | **65.0% (52/80)** | **47.0** | **0.00%** | — | 95% / 67% / 62% / 37% |
 
-Compute stays flat (~290 ms/puzzle) across a 20× wider creativity radius (`r = 2 → 40`), because superposition evaluates all $r$ neighbors in parallel and wider radii locate valid bridges in fewer checks.
+The [recorded CPU times](../results/results_radius_sweep.txt) for radii 2 through 40 ranged from 272.4 to 508.6 ms per puzzle. The endpoints were similar (292.6 and 289.3 ms), but the runs at radii 16 and 20 took 508.6 and 441.4 ms respectively. The sweep does not establish constant runtime.
 
 ### 4.6 Strict-FEL Natural-Language Check on GSM8K (`results/results_fel_gsm8k.txt`)
 
